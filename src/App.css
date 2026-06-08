@@ -1,0 +1,30 @@
+body {
+  margin: 0;
+  background-color: #f5f5f5;
+  font-family: Arial, sans-serif;
+}
+
+.mobile-screen {
+  width: 375px;
+  min-height: 812px;
+  margin: 20px auto;
+  padding: 25px;
+
+  background: white;
+  border-radius: 25px;
+
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+@media (max-width: 400px) {
+  .mobile-screen {
+    width: 100%;
+    min-height: 100vh;
+    margin: 0;
+    border-radius: 0;
+  }
+}
