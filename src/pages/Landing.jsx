@@ -5,6 +5,11 @@ export const Landing = () => {
 
   return (
     <>
+    <div className="container mt-5">
+    <div
+        className="card shadow p-4 mx-auto"
+        style={{ maxWidth: "500px" }}
+      >
       <div className="mobile-screen">
         <div className="w-100 text-center">
           <h1 className="fw-bold mb-3">Welcome</h1>
@@ -40,6 +45,8 @@ export const Landing = () => {
             </small>
           </div>
         </div>
+      </div>
+      </div>
       </div>
     </>
   );

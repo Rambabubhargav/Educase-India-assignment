@@ -34,6 +34,11 @@ export const Login = () => {
 
   return (
     <>
+    <div className="container mt-5">
+    <div
+        className="card shadow p-4 mx-auto"
+        style={{ maxWidth: "500px" }}
+      >
       <div className="mobile-screen">
         <div className="w-100">
           <h2 className="text-center fw-bold mb-4">
@@ -86,6 +91,8 @@ export const Login = () => {
             </span>
           </p>
         </div>
+      </div>
+      </div>
       </div>
     </>
   );

@@ -5,9 +5,12 @@ export const Signup = () => {
   const navigate = useNavigate();
 
   const [form, setForm] = useState({
-    name: "",
+    fullname: "",
+    phone: "",
     email: "",
     password: "",
+    company: "",
+    agency: "Yes",
   });
 
   const handleChange = (e) => {
@@ -21,18 +24,17 @@ export const Signup = () => {
 
   const handleSignup = () => {
     if (
-      !form.name ||
+      !form.fullname ||
+      !form.phone ||
       !form.email ||
-      !form.password
+      !form.password ||
+      !form.company
     ) {
       alert("Please fill all fields");
       return;
     }
 
-    localStorage.setItem(
-      "user",
-      JSON.stringify(form)
-    );
+    localStorage.setItem("user", JSON.stringify(form));
 
     alert("Account Created Successfully");
 
@@ -41,62 +43,100 @@ export const Signup = () => {
 
   return (
     <>
-      <div className="mobile-screen">
-        <div className="w-100">
+      <div className="container mt-5">
+        <div
+          className="card shadow p-4 mx-auto"
+          style={{ maxWidth: "450px" }}
+        >
           <h2 className="text-center fw-bold mb-4">
-            Create Account
+            Create your PopX account
           </h2>
 
-          <div className="mb-3">
-            <label className="form-label">
-              Full Name
-            </label>
-            <input
-              type="text"
-              name="name"
-              className="form-control"
-              placeholder="Enter Name"
-              value={form.name}
-              onChange={handleChange}
-            />
-          </div>
+          {/* Full Name */}
+          <input
+            type="text"
+            name="fullname"
+            className="form-control mb-3"
+            placeholder="Full Name*"
+            value={form.fullname}
+            onChange={handleChange}
+          />
 
-          <div className="mb-3">
-            <label className="form-label">
-              Email
-            </label>
-            <input
-              type="email"
-              name="email"
-              className="form-control"
-              placeholder="Enter Email"
-              value={form.email}
-              onChange={handleChange}
-            />
-          </div>
+          {/* Phone */}
+          <input
+            type="text"
+            name="phone"
+            className="form-control mb-3"
+            placeholder="Phone Number*"
+            value={form.phone}
+            onChange={handleChange}
+          />
 
-          <div className="mb-4">
-            <label className="form-label">
-              Password
+          {/* Email */}
+          <input
+            type="email"
+            name="email"
+            className="form-control mb-3"
+            placeholder="Email Address*"
+            value={form.email}
+            onChange={handleChange}
+          />
+
+          {/* Password */}
+          <input
+            type="password"
+            name="password"
+            className="form-control mb-3"
+            placeholder="Password*"
+            value={form.password}
+            onChange={handleChange}
+          />
+
+          {/* Company */}
+          <input
+            type="text"
+            name="company"
+            className="form-control mb-3"
+            placeholder="Company Name"
+            value={form.company}
+            onChange={handleChange}
+          />
+
+          {/* Agency */}
+          <div className="mb-3">
+            <label className="fw-bold">
+              Are you an Agency? *
             </label>
-            <input
-              type="password"
-              name="password"
-              className="form-control"
-              placeholder="Enter Password"
-              value={form.password}
-              onChange={handleChange}
-            />
+            <div className="mt-2">
+              <input
+                type="radio"
+                name="agency"
+                value="Yes"
+                checked={form.agency === "Yes"}
+                onChange={handleChange}
+              />{" "}
+              Yes
+
+              <input
+                type="radio"
+                name="agency"
+                value="No"
+                className="ms-3"
+                checked={form.agency === "No"}
+                onChange={handleChange}
+              />{" "}
+              No
+            </div>
           </div>
 
           <button
-            className="btn btn-success w-100 mb-3"
+            className="btn btn-success w-100"
             onClick={handleSignup}
           >
-            Sign Up
+            Create Account
           </button>
 
-          <p className="text-center">
+          <p className="text-center mt-3">
             Already have an account?{" "}
             <span
               className="text-primary fw-bold"
